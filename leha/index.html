@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101a2e">
+<title>اللعبة — نسخة تجريبية | سرّ</title>
+<meta name="description" content="قالب «اللعبة» من سرّ: لعبة صغيرة ب٢٥ ثانية، لو جمعت ١٠ قلوب تفتح الرسالة. دي نسخة تجريبية.">
+<meta name="robots" content="noindex, follow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23101a2e'/%3E%3Cpath d='M16 24s-8-5-8-10a4.4 4.4 0 0 1 8-2.5A4.4 4.4 0 0 1 24 14c0 5-8 10-8 10z' fill='%23ff5d8f'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="fonts.css?v=1">
+<link rel="stylesheet" href="common.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+
+<div class="demo-badge">نسخة تجريبية</div>
+
+<button class="player" id="player" type="button" aria-pressed="false">
+  <span class="player__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  <span id="plabel">شغّل الأغنية</span>
+</button>
+<audio id="audio" src="audio/song.mp3" loop preload="none"></audio>
+
+<a class="wa-float" href="https://wa.me/201125516289?text=%D8%B4%D9%81%D8%AA+%D8%B3%D8%AA%D8%A7%D9%8A%D9%84+%C2%AB%D8%A7%D9%84%D9%84%D8%B9%D8%A8%D8%A9%C2%BB+%D8%B9%D9%84%D9%89+%D8%B3%D8%B1%D9%91+%D9%88%D8%B9%D8%A7%D9%8A%D8%B2+%D9%88%D8%A7%D8%AD%D8%AF+%D8%B2%D9%8A%D9%8A%D9%87" target="_blank" rel="noopener" aria-label="اطلب ستايل اللعبة على واتساب">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.74.46 3.44 1.32 4.94L2 22l5.36-1.4a9.8 9.8 0 0 0 4.68 1.2h.01c5.43 0 9.84-4.4 9.84-9.84S17.47 2 12.04 2Zm0 17.96a8.1 8.1 0 0 1-4.14-1.13l-.3-.18-3.08.8.83-3-.19-.31a8.1 8.1 0 0 1-1.24-4.3c0-4.5 3.66-8.16 8.16-8.16 2.18 0 4.22.85 5.76 2.39a8.1 8.1 0 0 1 2.39 5.77c0 4.5-3.66 8.12-8.19 8.12Zm4.5-6.09c-.25-.12-1.46-.72-1.68-.8-.23-.08-.39-.12-.55.13-.16.24-.63.8-.78.96-.14.16-.29.18-.53.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.16.04-.31-.02-.43-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.42-.55-.42h-.47c-.16 0-.43.06-.65.31-.23.24-.86.84-.86 2.04 0 1.2.88 2.36 1 2.52.12.16 1.72 2.63 4.16 3.69.58.25 1.03.4 1.39.51.58.19 1.11.16 1.53.1.46-.07 1.46-.6 1.67-1.17.2-.58.2-1.07.14-1.17-.06-.1-.22-.16-.47-.29Z"/></svg>
+</a>
+
+<main class="page">
+
+  <header class="head">
+    <p class="head__kicker">لعبة صغيرة · ٢٥ ثانية</p>
+    <h1 class="head__title">اجمع عشرة قلوب</h1>
+    <p class="head__lead">قبل الهدية، حاجة صغيرة تتسلّى بيها.<br>حرّك السلة بإيدك، وكل قلب بيلزق فيها بيرجّعلك سطر.</p>
+  </header>
+
+  <div class="game" id="game" aria-label="لعبة جمع القلوب">
+    <div class="hud">
+      <span class="hud__score">القلوب <b id="score">٠</b></span>
+      <span class="hud__time" id="time">٢٥</span>
+    </div>
+    <div class="bar"><i id="bar"></i></div>
+    <div class="field" id="field">
+      <div class="basket" id="basket" aria-hidden="true">
+        <span class="basket__rim"></span>
+        <span class="basket__body"></span>
+      </div>
+    </div>
+    <div class="overlay" id="start">
+      <p class="overlay__t">جاهز؟</p>
+      <p class="overlay__s">اسحب السلة يمين وشمال<br>أو استخدم أسهم الكيبورد</p>
+      <button class="btn" id="go" type="button">يلا نبدأ</button>
+    </div>
+    <div class="overlay" id="result" hidden>
+      <p class="overlay__t" id="rtitle">خلصت</p>
+      <p class="overlay__s" id="rtext"></p>
+      <button class="btn" id="again" type="button">جرّب تاني</button>
+    </div>
+  </div>
+
+  <p class="tip" id="tip">كل قلب بتجمعه بيظهر سطر تحت اللعبة.</p>
+  <ul class="lines" id="lines" aria-live="polite"></ul>
+
+  <section class="win" id="win" hidden>
+    <img class="win__img" src="img/memory-13.jpg" alt="صورتنا">
+    <p class="win__kick">وصلت للعشرة</p>
+    <h2 class="win__title">كسبتي، زي ما كنت متوقع</h2>
+    <p class="win__text">اللعبة دي هزار، بس أنا عملتها بجد عشان أوصلك حاجة. انتي كسبتي من أول مرة، وأنا كسبت بيكي من زمان.</p>
+    <p class="win__sign">— حبيبك</p>
+    <p class="win__note">دي نسخة تجريبية من قالب «اللعبة». في نسختك بتتغير الأسطر والصورة والأغنية، والشكل واللعبة بيفضلوا زي ما هما.</p>
+  </section>
+
+  <footer class="foot">
+    <p class="foot__mark">سرّ <span>SIRR</span></p>
+    <p class="foot__line">هدايا على لينك · مصر</p>
+  </footer>
+</main>
+
+<script src="app.js?v=1"></script>
+</body>
+</html>
