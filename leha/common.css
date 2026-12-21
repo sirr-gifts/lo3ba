@@ -7,9 +7,7 @@ body{-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%;height:auto}
 button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
 a{color:inherit}
-:focus-visible{outline:2px solid currentColor;outline-offset:3px}
-
-.demo-badge{position:fixed;top:10px;left:10px;z-index:70;font:600 11px/1 'Cairo',system-ui,sans-serif;letter-spacing:.02em;padding:7px 10px;border-radius:999px;background:rgba(0,0,0,.45);color:#fff;backdrop-filter:blur(6px);pointer-events:none}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}.demo-badge{position:static;display:block;width:max-content;max-width:calc(100% - 28px);margin:0 auto 2px;font:500 10px/1.2 'Cairo',system-ui,sans-serif;text-align:center;white-space:normal;letter-spacing:.02em;padding:7px 10px;border-radius:999px;background:rgba(0,0,0,.45);color:#fff;backdrop-filter:blur(6px);pointer-events:none}
 
 .wa-float{position:fixed;left:12px;bottom:14px;z-index:70;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#25d366;color:#0a3d1e;box-shadow:0 8px 20px rgba(0,0,0,.3)}
 .wa-float svg{width:26px;height:26px}
